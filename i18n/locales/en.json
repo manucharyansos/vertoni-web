@@ -1,0 +1,570 @@
+{
+  "brand": "VERTONI",
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "collections": "Collections",
+    "categories": "Categories"
+  },
+  "hero": {
+    "eyebrow": "Premium Exotic Leather",
+    "title1": "Rare Materials.",
+    "title2": "Timeless Craft.",
+    "text": "Discover bags, wallets, shoes, jackets and accessories crafted for elevated taste and premium presentation.",
+    "explore": "Explore Collection",
+    "custom": "Request Custom Piece"
+  },
+  "materials": {
+    "title": "Materials",
+    "ostrich": "Ostrich",
+    "crocodile": "Crocodile",
+    "python": "Python",
+    "ostrichText": "Distinctive texture, elegant character and a premium finish.",
+    "crocodileText": "A symbol of luxury defined by structure, depth and prestige.",
+    "pythonText": "A bold, expressive and modern choice with exotic rhythm."
+  },
+  "newsletter": {
+    "eyebrow": "News",
+    "title": "Subscribe to the newsletter",
+    "text": "Subscribe for new collections, limited releases, and custom-order updates.",
+    "email": "Email",
+    "placeholder": "Enter your email",
+    "button": "Subscribe",
+    "required": "Enter your email.",
+    "success": "Thank you, you are subscribed.",
+    "error": "Subscription failed. Try again or write to info{'@'}verthoni.com."
+  },
+  "footer": {
+    "description": "Leather bags, wallets, accessories, and custom orders made with selected materials and clean hand finishing.",
+    "shop": "Shop",
+    "brand": "Brand",
+    "contact": "Contact",
+    "newsletterEyebrow": "Vertoni club",
+    "newsletterTitle": "New collections, custom orders, and selected offers directly to your email.",
+    "maison": "Vertoni",
+    "collectionsTitle": "Collections",
+    "customerCare": "Customer service",
+    "houseInfo": "Contact",
+    "contactUs": "Contact us",
+    "shippingDelivery": "Shipping and delivery",
+    "bespokeRequests": "Custom orders",
+    "shoppingBag": "Shopping bag",
+    "appointments": "For custom orders and partnerships, write to info{'@'}verthoni.com.",
+    "legalInfo": "Legal information",
+    "faq": "FAQ",
+    "productCare": "Product care",
+    "returns": "Returns and refunds",
+    "termsOfUse": "Terms of use",
+    "privacyPolicy": "Privacy policy",
+    "cookies": "Use of cookies",
+    "cookieSettings": "Cookie settings",
+    "intellectualProperty": "Intellectual property",
+    "reportViolation": "Report a violation",
+    "accessibility": "Accessibility statement",
+    "emailLabel": "Email",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "copyright": "All rights reserved.",
+    "appointmentsPrefix": "For custom orders and collaboration, write to us at ",
+    "appointmentsSuffix": "."
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "cart": {
+    "label": "Cart"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Exceptional leather pieces",
+      "title1": "Exceptional leather",
+      "title2": "with a modern presentation",
+      "description": "Vertoni presents selected leather goods shaped with strong character, clean lines, and attention to detail. Each model is built to communicate quality, taste, and presence.",
+      "primary": "Explore collection",
+      "secondary": "Get in touch"
+    },
+    "stats": {
+      "showroomValue": "Yerevan",
+      "showroomLabel": "presentation direction",
+      "qualityValue": "Italian",
+      "qualityLabel": "quality approach",
+      "materialValue": "Rare",
+      "materialLabel": "selected leathers"
+    },
+    "story": {
+      "eyebrow": "Approach",
+      "title": "Material, form, and presence",
+      "text": "Crocodile, python, ostrich, and other selected leathers shaped into classic and modern forms. The homepage should communicate the atmosphere of the brand, not just a list of products."
+    },
+    "collections": {
+      "eyebrow": "Collections",
+      "title": "Main directions",
+      "items": {
+        "bags": {
+          "title": "Bags and business styles",
+          "text": "Handbags, business options, sling styles, and custom-made orders."
+        },
+        "small": {
+          "title": "Wallets and small accessories",
+          "text": "Wallets, card holders, phone cases, and everyday small accessories."
+        },
+        "signature": {
+          "title": "Selected pieces",
+          "text": "Models created with a limited approach, expressive materials, and a strong visual presence."
+        }
+      }
+    },
+    "materials": {
+      "eyebrow": "Materials",
+      "title": "Materials that shape the full impression",
+      "items": {
+        "crocodile": {
+          "title": "Crocodile",
+          "text": "Deep texture, strong presence, and a distinctive character."
+        },
+        "python": {
+          "title": "Python",
+          "text": "A bolder, more expressive, and more contemporary direction."
+        },
+        "ostrich": {
+          "title": "Ostrich",
+          "text": "Quiet elegance, distinctive texture, and a balanced appearance."
+        }
+      }
+    },
+    "showcase": {
+      "eyebrow": "Presentation",
+      "title": "Products that should feel present",
+      "text": "The page is built so blocks reveal more clearly on scroll, images and cards carry movement, and the whole structure feels composed and intentional."
+    },
+    "visualNote": "Selected leathers, clean forms, and balanced presentation"
+  },
+  "products": "Products",
+  "all": "All",
+  "common": {
+    "home": "Home",
+    "all": "All",
+    "loading": "Loading...",
+    "results": "results",
+    "showAll": "Show all",
+    "search": "Search",
+    "language": "Language",
+    "catalog": "Catalog",
+    "collections": "Collections",
+    "sort": "Sort",
+    "filterAndSorting": "Filter and sorting",
+    "discover": "Discover",
+    "featured": "Featured",
+    "noImage": "No image",
+    "description": "Description",
+    "specifications": "Specifications",
+    "variants": "Variants",
+    "variantDetails": "Variant details",
+    "currentFocus": "Current focus",
+    "editorialSelection": "Editorial selection",
+    "relatedSelection": "Related selection",
+    "relatedProducts": "Related products",
+    "loadingCatalog": "Loading catalog...",
+    "noProducts": "No products in this category yet.",
+    "noProductsSelectedFilters": "No products found for the selected filters.",
+    "productNotFound": "Product not found.",
+    "searchProducts": "Search products",
+    "shopBanner": "Shop banner",
+    "allProducts": "All products",
+    "bespokeRequest": "Bespoke request",
+    "productOrSku": "Product or SKU",
+    "name": "Name",
+    "price": "Price",
+    "light": "Light",
+    "dark": "Dark",
+    "viewMode": "View mode",
+    "lightMode": "Light theme",
+    "darkMode": "Dark theme",
+    "resetFilters": "Reset filters",
+    "size": "Size",
+    "color": "Color",
+    "close": "Close",
+    "backToShop": "Back to shop",
+    "viewAll": "View all"
+  },
+  "header": {
+    "search": "Search",
+    "account": "Account",
+    "wishlist": "Wishlist"
+  },
+  "shopPage": {
+    "heroEyebrow": "Collections",
+    "heroTitle": "Explore the full Vertoni collection through a category-led catalog and premium editorial presentation.",
+    "heroText": "Move through the main categories, go deeper into subcategories, and browse products through a more composed luxury structure.",
+    "catalog": "Catalog",
+    "refine": "Refine",
+    "featuredFirst": "Featured first",
+    "priceLowHigh": "Price: low to high",
+    "priceHighLow": "Price: high to low",
+    "name": "Name",
+    "currentFocus": "Current focus"
+  },
+  "categoryPage": {
+    "breadcrumbHome": "Home",
+    "showAllCollection": "View full section",
+    "view": "View"
+  },
+  "productPage": {
+    "noImage": "No image",
+    "sku": "SKU",
+    "availability": "Availability",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "selectVariant": "Select option",
+    "addToCart": "Add to cart",
+    "addedToCart": "Added"
+  },
+  "homePage": {
+    "productsTitle": "Products",
+    "premiumSelectionTitle": "Premium selection",
+    "premiumSelectionText": "Selected products with clean presentation, quality imagery, and a stronger premium mood.",
+    "fastBrowseTitle": "Faster discovery",
+    "fastBrowseText": "Quicker navigation through the category slider, smoother browsing, and a more polished homepage.",
+    "customOrdersTitle": "Bespoke orders",
+    "customOrdersText": "A dedicated bespoke block to make the premium experience feel more complete.",
+    "featuredCategoriesEyebrow": "Featured departments",
+    "featuredCategoriesTitle": "Signature collections",
+    "highlightsEyebrow": "Highlights",
+    "highlightsTitle": "Selected pieces"
+  },
+  "cta": {
+    "eyebrow": "Custom order",
+    "title": "Made by your size, color, and material",
+    "text": "Request a bag, wallet, accessory, or special model with your selected leather, color, and details. We will review the idea, confirm feasibility, and return with a proposal.",
+    "primary": "Start the order",
+    "secondary": "View collection",
+    "step1Title": "Idea and reference",
+    "step1Text": "Describe the model or send a reference.",
+    "step2Title": "Material and details",
+    "step2Text": "Add color, size, quantity, and preferred timing.",
+    "visualTitle": "Your idea, Vertoni handwork",
+    "visualText": "Selected leather, clean structure, and custom details in one piece.",
+    "cardLabel": "Custom"
+  },
+  "cartPage": {
+    "eyebrow": "Shopping",
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "continueShopping": "Continue shopping",
+    "size": "Size",
+    "color": "Color",
+    "remove": "Remove",
+    "stock": "In stock",
+    "summary": "Summary",
+    "itemsCount": "Items count",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "checkout": "Proceed to checkout"
+  },
+  "stylePanel": {
+    "preferences": "Preferences",
+    "visualControlPanel": "Visual control panel",
+    "stylePresets": "Style presets",
+    "density": "Density",
+    "motion": "Motion",
+    "presets": {
+      "luxury-dark": {
+        "label": "Luxury Dark",
+        "note": "Dark premium storefront"
+      },
+      "ivory-light": {
+        "label": "Ivory Light",
+        "note": "Light editorial presentation"
+      },
+      "editorial-mono": {
+        "label": "Editorial Mono",
+        "note": "Muted monochrome mood"
+      },
+      "high-contrast": {
+        "label": "High Contrast",
+        "note": "Sharper accessibility mode"
+      }
+    },
+    "densities": {
+      "comfortable": "Comfortable",
+      "compact": "Compact"
+    },
+    "motions": {
+      "full": "Full motion",
+      "reduced": "Reduced motion"
+    }
+  },
+  "settings": {
+    "customerService": "Customer service",
+    "customerServiceText": "Contact us for orders, sizing, delivery, or bespoke questions.",
+    "boutique": "Boutique",
+    "boutiqueText": "A premium store experience with selected materials and personal attention.",
+    "appointments": "Bespoke orders",
+    "appointmentsText": "Order a custom piece by your size, material, and color.",
+    "contact": "Contact",
+    "contactText": "Yerevan, Armenia"
+  },
+  "customOrderPage": {
+    "eyebrow": "Custom order",
+    "title": "Made from your idea",
+    "text": "Describe the model, material, color, size, and details. We will return with a clear proposal, price, and possible production timing.",
+    "formEyebrow": "Order details",
+    "formTitle": "Fill in the request",
+    "backToShop": "Back to shop",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "contactMethod": "Contact method",
+    "phoneOption": "Phone",
+    "orderTitle": "Order title",
+    "descriptionPlaceholder": "For example: I want a similar bag, but in another color, size, or with different details...",
+    "quantity": "Quantity",
+    "size": "Size",
+    "color": "Color",
+    "deadline": "Deadline",
+    "budget": "Budget",
+    "submit": "Send request",
+    "success": "Your bespoke request was sent successfully. We will contact you soon.",
+    "error": "Could not send the request. Please try again.",
+    "descriptionLabel": "Description",
+    "stepOne": "Describe the model or share the context of your idea.",
+    "stepTwo": "Add material, size, color, quantity, and preferred timing.",
+    "stepThree": "We return with price and production feasibility."
+  },
+  "splitFeature": {
+    "eyebrow": "Vertoni atelier",
+    "title": "Handwork in a clean leather-goods form",
+    "text": "Selected leather, precise construction, and hand-finished details come together in pieces made for long use and strong presence.",
+    "button": "View collection",
+    "point1Title": "Selected materials",
+    "point1Text": "Crocodile, python, ostrich, and other leathers are chosen according to the structure of the piece.",
+    "point2Title": "Hand finishing",
+    "point2Text": "Cut, construction, stitching, and edge work create a clean and restrained finish."
+  },
+  "contactPage": {
+    "eyebrow": "Contact us",
+    "title": "Let’s discuss your order or question",
+    "text": "Write to us about a product, custom order, partnership, or product care. We will reply by email or your selected contact method.",
+    "detailsEyebrow": "Contact details",
+    "detailsTitle": "Ways to contact Vertoni",
+    "detailsText": "Use the option that is easiest for you. For a custom order, include size, color, material, and preferred timing.",
+    "instagramText": "New arrivals, work process, and brand atmosphere.",
+    "facebookText": "Announcements, offers, and official page.",
+    "emailText": "For questions, partnerships, and newsletter matters.",
+    "openInstagram": "Open Instagram",
+    "openFacebook": "Open Facebook",
+    "writeEmail": "Write email",
+    "formEyebrow": "Message",
+    "formTitle": "Send a request",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "message": "Message",
+    "messagePlaceholder": "Write what you would like to discuss...",
+    "submit": "Send",
+    "success": "Your message was sent. We will contact you.",
+    "error": "Could not send the message. Please try again.",
+    "customTitle": "Custom order",
+    "customText": "For a special size, colour, material or model, send a request through the form or write to us by email.",
+    "customButton": "Open custom order",
+    "customEmailPrefix": "For custom orders and collaboration, write to:"
+  },
+  "infoPages": {
+    "eyebrow": "Information",
+    "updated": "Last updated: 2026",
+    "back": "Back to homepage",
+    "intro": "This area brings together Vertoni customer service, orders, care guidance, and legal information. The copy is prepared for publication, but legal pages should still be reviewed by a specialist before launch.",
+    "sectionsTitle": "Section content",
+    "pages": {
+      "faq": {
+        "title": "Frequently asked questions",
+        "description": "Quick answers about orders, custom production, materials, delivery, and contact.",
+        "h1": "How to place an order",
+        "p1": "You can place an order on the website by selecting a product and entering the required details. If the item is unavailable or you need a modified version, go to the custom order page and describe your request.",
+        "h2": "What is a custom order",
+        "p2": "A custom order is a Vertoni piece made with selected size, color, material, or details. We first discuss the idea, then confirm feasibility, timing, and price.",
+        "h3": "How long production takes",
+        "p3": "Timing depends on the complexity of the piece, material availability, and the current work queue. Simple models may be completed faster, while special materials or complex construction require more time.",
+        "h4": "Can I send a reference",
+        "p4": "Yes. You can send a photo, link, or description. The reference helps define the direction; the final piece is made with Vertoni’s own approach and technical possibilities.",
+        "h5": "How to contact us",
+        "p5": "For orders, partnerships, or custom production, write to info{'@'}verthoni.com or contact us through Instagram/Facebook.",
+        "cta": "Write to Vertoni"
+      },
+      "product-care": {
+        "title": "Product care",
+        "description": "Leather goods last longer with correct use, cleaning, and storage.",
+        "h1": "Use",
+        "p1": "Protect the item from water, direct sunlight, humidity, heat, and oily substances. Leather is a natural material; over time it may develop an individual shade and signs of use.",
+        "h2": "Cleaning",
+        "p2": "Clean with a soft dry cloth. Do not use alcohol, aggressive chemicals, perfume, or oily products. If a stain appears, do not rub strongly; contact us first for advice.",
+        "h3": "Storage",
+        "p3": "Store the item in a dry, ventilated place, preferably in protective packaging or a soft dust bag. Do not place it under heavy objects to avoid deformation.",
+        "h4": "Exotic leathers",
+        "p4": "Crocodile, python, ostrich, and other distinctive leathers may have natural variations in pattern. This is not a defect; it is part of the material.",
+        "h5": "Service",
+        "p5": "If the item is damaged or needs refreshing, send photos to info{'@'}verthoni.com. We will assess possible restoration options.",
+        "cta": "Ask about care"
+      },
+      "returns": {
+        "title": "Returns and refunds",
+        "description": "Return conditions depend on the type of product, its condition, and the order format.",
+        "h1": "Standard products",
+        "p1": "A return request should be sent as soon as possible after receiving the product, with order details and the reason for return. The item must be unused, complete, and in its original condition.",
+        "h2": "Custom orders",
+        "p2": "Items made to a custom size, color, material, or special modification are generally not returnable because they are created for a specific client.",
+        "h3": "Inspection",
+        "p3": "After receipt, the returned item is inspected. If it meets the return conditions, refund or exchange is agreed with the client.",
+        "h4": "Shipping costs",
+        "p4": "Shipping and return shipping terms may vary depending on the order, address, and reason for return. They are clarified separately.",
+        "h5": "Contact",
+        "p5": "For returns, write to info{'@'}verthoni.com with your order number, photos, and description of the issue.",
+        "cta": "Start a return request"
+      },
+      "custom-orders": {
+        "title": "Custom orders",
+        "description": "At Vertoni, you can order a piece with selected size, color, material, and details.",
+        "h1": "From idea to piece",
+        "p1": "Send your idea, preferred size, color, material, quantity, and references. We will assess production feasibility and clarify preliminary price and timing.",
+        "h2": "Material selection",
+        "p2": "Depending on the model, classic and exotic leathers, colors, hardware, and lining options may be used. The final selection is confirmed before work begins.",
+        "h3": "Confirmation",
+        "p3": "An order is considered confirmed only after technical description, price, timing, and payment terms are agreed. Before that stage, the request is not a binding order.",
+        "h4": "Changes",
+        "p4": "After work begins, major changes may affect price and timing or may not be possible. It is important to define all requirements clearly at the start.",
+        "h5": "Returns",
+        "p5": "A custom piece is made specifically for you and is generally not returnable unless the issue is connected to a production defect.",
+        "cta": "Send a custom order"
+      },
+      "legal-info": {
+        "title": "Legal information",
+        "description": "Key legal notes about website use, content, products, and contact.",
+        "h1": "Website purpose",
+        "p1": "verthoni.com presents Vertoni products, collections, custom-order possibilities, and customer service information.",
+        "h2": "Accuracy of content",
+        "p2": "We aim to present product descriptions, colors, sizes, and materials as accurately as possible, but screen settings and natural materials may create slight differences.",
+        "h3": "Prices and availability",
+        "p3": "Prices, availability, materials, and order terms may change without prior notice if they have not yet become part of a finally confirmed order.",
+        "h4": "Legal contact",
+        "p4": "For legal, copyright, or website-content questions, write to info{'@'}verthoni.com.",
+        "cta": "Write about a legal question"
+      },
+      "terms-of-use": {
+        "title": "Terms of use",
+        "description": "By using the website, you accept these terms and agree to use it legally and respectfully.",
+        "h1": "Website use",
+        "p1": "It is prohibited to use the website for fraud, harmful actions, unauthorized access, content copying, or violation of other people’s rights.",
+        "h2": "Product presentation",
+        "p2": "Product images and descriptions are provided for information. The color, texture, and structure of natural leather may vary slightly on the actual item.",
+        "h3": "Orders",
+        "p3": "Order acceptance may depend on product availability, payment confirmation, delivery possibility, and, for custom orders, technical agreement.",
+        "h4": "Errors and changes",
+        "p4": "If the website contains a technical, pricing, or description error, Vertoni may correct it and, if necessary, contact the client before order confirmation.",
+        "h5": "Responsibility",
+        "p5": "The website is used at the user’s own responsibility. Vertoni is not responsible for damage caused by incorrect or unauthorized use of the website.",
+        "cta": "Ask about terms"
+      },
+      "privacy-policy": {
+        "title": "Privacy policy",
+        "description": "What data we may collect and how we use it for orders, communication, and service improvement.",
+        "h1": "Data we collect",
+        "p1": "We may collect name, phone, email, delivery details, order details, messages, newsletter subscription, and technical website usage data.",
+        "h2": "How it is used",
+        "p2": "Data is used to process orders, contact clients, assess custom orders, organize delivery, improve service, and meet lawful obligations.",
+        "h3": "Newsletter",
+        "p3": "If you subscribe, your email is used to send Vertoni news, collection updates, and selected offers. You may unsubscribe at any time.",
+        "h4": "Data sharing",
+        "p4": "Data may be shared only with necessary service providers, such as payment, delivery, hosting, or technical support providers. We do not sell personal data.",
+        "h5": "Your rights",
+        "p5": "You can contact us about access, correction, deletion, or limitation of data processing by writing to info{'@'}verthoni.com.",
+        "cta": "Contact about data"
+      },
+      "cookies": {
+        "title": "Use of cookies",
+        "description": "Cookies help the website work correctly, remember preferences, and understand how the website is used.",
+        "h1": "What cookies are",
+        "p1": "A cookie is a small file saved on your device when you visit a website. It may be required for core website work, security, or preference storage.",
+        "h2": "Necessary cookies",
+        "p2": "These cookies support core website functions, such as language choice, cart, secure form submission, and technical stability.",
+        "h3": "Analytics cookies",
+        "p3": "If analytics tools are enabled, they help understand site usage without collecting unnecessary personal data.",
+        "h4": "Third parties",
+        "p4": "Some pages may include external services, such as social links or embedded content. Those services may have their own cookie policies.",
+        "h5": "Control",
+        "p5": "You can manage cookies through browser settings or the website’s cookie settings section if enabled.",
+        "cta": "View cookie settings"
+      },
+      "cookie-settings": {
+        "title": "Cookie settings",
+        "description": "This page explains and manages cookie preferences.",
+        "h1": "Necessary cookies",
+        "p1": "Necessary cookies are not disabled because core website functions may not work without them.",
+        "h2": "Preferences",
+        "p2": "Preference cookies may remember language, theme, or other choices to make the next visit more convenient.",
+        "h3": "Analytics",
+        "p3": "Analytics cookies, if enabled, help measure visits and improve website structure. They should be used with a clear and limited purpose.",
+        "h4": "How to change",
+        "p4": "Until a full cookie-consent panel is connected, you can manage cookies in your browser privacy/settings area.",
+        "cta": "Contact about cookies"
+      },
+      "intellectual-property": {
+        "title": "Intellectual property",
+        "description": "The Vertoni name, design, photos, texts, and website content are protected.",
+        "h1": "Brand and content",
+        "p1": "Logos, images, product designs, texts, page structure, and other website content belong to Vertoni or are used with appropriate permission.",
+        "h2": "Prohibited use",
+        "p2": "Copying, selling, reproducing, modifying, or using content for commercial purposes without written permission is prohibited.",
+        "h3": "User-submitted materials",
+        "p3": "If you send images or links for a custom order, you confirm that you have the right to use them or send them only as a direction for the idea.",
+        "h4": "Violation report",
+        "p4": "If you believe material on the website violates your rights, write to info{'@'}verthoni.com with evidence and contact details.",
+        "cta": "Report a violation"
+      },
+      "report-violation": {
+        "title": "Report a violation",
+        "description": "For reports about copyright, trademark, content, or misuse of the website.",
+        "h1": "What you can report",
+        "p1": "You can report copyright infringement, unauthorized brand use, false representation, harmful content, or technical abuse.",
+        "h2": "What to send",
+        "p2": "Include your name, contact details, issue description, page link, information confirming your right, and any available evidence.",
+        "h3": "Review",
+        "p3": "We review the report and may request additional information if needed. Unfounded or incorrect notices may slow the process.",
+        "h4": "Contact",
+        "p4": "Send the notice to info{'@'}verthoni.com with “Violation report” in the subject line.",
+        "cta": "Send a report"
+      },
+      "accessibility": {
+        "title": "Accessibility statement",
+        "description": "Vertoni aims to make the website as accessible and convenient as possible across devices and users.",
+        "h1": "Our approach",
+        "p1": "The design uses clear text, sufficient spacing, responsive structure, and keyboard-friendly links and forms to improve usability.",
+        "h2": "Continuous improvement",
+        "p2": "We regularly improve page structure, color contrast, form accessibility, and mobile/desktop experience.",
+        "h3": "Limitations",
+        "p3": "Some external services, images, or older content may not fully meet accessibility best practices. These should be improved progressively.",
+        "h4": "Feedback",
+        "p4": "If you encounter an accessibility issue, write to info{'@'}verthoni.com with the page, device, and issue description.",
+        "cta": "Report an accessibility issue"
+      }
+    },
+    "contactCta": "Contact us"
+  },
+  "miniCart": {
+    "title": "Shopping bag",
+    "items": "item(s)",
+    "quantity": "Quantity",
+    "viewCart": "View Cart",
+    "showMore": "Show more (+{count})",
+    "selection": "Your selection",
+    "edit": "Edit",
+    "moveToWishlist": "Move to wishlist",
+    "promoCode": "Promo Code",
+    "salesTax": "Sales Tax",
+    "securePayments": "Secure payments",
+    "shipments": "Shipments",
+    "shipmentsText": "Shipping options and delivery timing are confirmed at checkout according to destination and stock availability."
+  }
+}
