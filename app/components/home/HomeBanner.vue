@@ -20,9 +20,25 @@ const props = defineProps<{
 const primaryBanner = computed(() => props.banners[0] || null)
 const secondaryBanners = computed(() => props.banners.slice(1, 3))
 
-const isVideoBanner = (banner: any) => banner?.media_type === 'video' || !!banner?.video
-const getVideoSource = (banner: any) => banner?.video || (banner?.media_type === 'video' ? banner?.media : null)
-const getImageSource = (banner: any) => banner?.image || (banner?.media_type === 'image' ? banner?.media : null)
+const isVideoUrl = (url?: string | null) => Boolean(url && /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url))
+
+const isVideoBanner = (banner: any) => {
+  return banner?.media_type === 'video' || Boolean(banner?.video) || isVideoUrl(banner?.media) || isVideoUrl(banner?.image)
+}
+
+const getVideoSource = (banner: any) => {
+  if (banner?.video) return banner.video
+  if (banner?.media_type === 'video' && banner?.media) return banner.media
+  if (isVideoUrl(banner?.media)) return banner.media
+  if (isVideoUrl(banner?.image)) return banner.image
+  return null
+}
+
+const getImageSource = (banner: any) => {
+  if (isVideoBanner(banner)) return null
+  return banner?.image || banner?.media || null
+}
+
 const getLink = (banner: { button_link?: string | null; link?: string | null }) => banner.button_link || banner.link || null
 </script>
 

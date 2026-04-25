@@ -100,7 +100,10 @@ const legalLinks = computed(() => [
       <div class="grid gap-10 md:grid-cols-2 xl:grid-cols-[1.1fr_0.75fr_0.85fr_1fr_0.9fr]">
         <div>
           <div class="text-[10px] uppercase tracking-[0.36em]" :style="{ color: 'var(--vt-muted)' }">{{ t('footer.maison') }}</div>
-          <NuxtLink :to="localePath('/')" class="mt-3 block luxury-serif text-4xl uppercase tracking-[0.28em]">{{ t('brand') }}</NuxtLink>
+          <NuxtLink :to="localePath('/')" class="mt-4 inline-flex items-center gap-4" aria-label="Vertoni">
+            <img src="/images/vertoni-logo.png" alt="Vertoni" class="h-20 w-20 object-contain">
+            <span class="luxury-serif text-4xl uppercase tracking-[0.22em]">{{ t('brand') }}</span>
+          </NuxtLink>
           <p class="mt-5 max-w-md text-sm leading-7" :style="{ color: 'var(--vt-muted)' }">{{ t('footer.description') }}</p>
           <div class="mt-7 flex items-center gap-3">
             <a :href="instagramUrl" target="_blank" rel="noopener noreferrer" :aria-label="t('footer.instagram')" class="inline-flex h-11 w-11 items-center justify-center border border-[color:var(--vt-line-strong)] hover:border-[color:var(--vt-gold)] hover:text-[color:var(--vt-gold)]">

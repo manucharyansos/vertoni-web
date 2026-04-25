@@ -281,14 +281,13 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <NuxtLink :to="localePath('/')" class="flex items-center justify-center text-center">
-            <div
-              class="luxury-serif text-[34px] font-medium uppercase tracking-[0.34em] transition-colors duration-300 xl:text-[40px]"
-              :class="headerIsActive ? '' : 'text-white'"
-              :style="headerIsActive ? activeTextStyle : undefined"
+          <NuxtLink :to="localePath('/')" class="flex items-center justify-center text-center" aria-label="Vertoni">
+            <img
+              src="/images/vertoni-logo.png"
+              alt="Vertoni"
+              class="h-[72px] w-[72px] object-contain transition duration-300 xl:h-[78px] xl:w-[78px]"
+              :class="headerIsActive ? '' : 'drop-shadow-[0_4px_16px_rgba(0,0,0,0.55)]'"
             >
-              {{ t('brand') }}
-            </div>
           </NuxtLink>
 
           <div class="flex items-center justify-end gap-1">
@@ -583,11 +582,15 @@ onBeforeUnmount(() => {
 
         <NuxtLink
           :to="localePath('/')"
-          class="luxury-serif text-[24px] uppercase tracking-[0.34em] transition-colors duration-300"
-          :class="headerIsActive ? '' : 'text-white'"
-          :style="headerIsActive ? activeTextStyle : undefined"
+          class="inline-flex items-center justify-center"
+          aria-label="Vertoni"
         >
-          {{ t('brand') }}
+          <img
+            src="/images/vertoni-logo.png"
+            alt="Vertoni"
+            class="h-12 w-12 object-contain transition duration-300"
+            :class="headerIsActive ? '' : 'drop-shadow-[0_3px_12px_rgba(0,0,0,0.55)]'"
+          >
         </NuxtLink>
 
         <div class="flex items-center gap-2">

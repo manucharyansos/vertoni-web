@@ -8,34 +8,26 @@ const props = defineProps<{
 const { t } = useI18n()
 const localePath = useLocalePath()
 
+const isVideoUrl = (url?: string | null) => Boolean(url && /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url))
+
+const sectionVideo = (section: HomeSection & { media?: string | null }) => {
+  if (section.video) return section.video
+  if (isVideoUrl(section.image)) return section.image
+  if (isVideoUrl(section.mobile_image)) return section.mobile_image
+  if (isVideoUrl(section.media)) return section.media
+  return null
+}
+
+const sectionImage = (section: HomeSection & { media?: string | null }) => {
+  if (sectionVideo(section)) return null
+  return section.image || section.mobile_image || section.media || null
+}
+
 const isSplitSectionValue = (section: HomeSection & { key?: string | null; type?: string | null }) => {
   return section.layout === 'split' || section.type === 'editorial_split' || section.key === 'atelier-feature'
 }
 
-const fallbackSplitSection = computed<HomeSection>(() => ({
-  id: -900001,
-  key: 'atelier-feature',
-  type: 'editorial_split',
-  eyebrow: t('splitFeature.eyebrow'),
-  title: t('splitFeature.title'),
-  description: t('splitFeature.text'),
-  button_text: t('splitFeature.button'),
-  button_link: '/shop',
-  image: '/images/home/hero-side.jpg',
-  mobile_image: '/images/home/hero-side.jpg',
-  layout: 'split',
-  text_position: 'center',
-  theme: 'light',
-  sort_order: 999,
-  is_active: true,
-}))
-
-const displaySections = computed(() => {
-  const sections = props.sections || []
-  const hasSplit = sections.some((section) => isSplitSectionValue(section))
-  if (hasSplit) return sections
-  return [fallbackSplitSection.value, ...sections]
-})
+const displaySections = computed(() => props.sections || [])
 
 const resolveLink = (section: HomeSection & { button_link?: string | null }) => {
   if (section.button_link) return section.button_link
@@ -66,8 +58,8 @@ const sectionTextClass = (section: HomeSection) => {
         <div class="mx-auto grid w-[calc(100%-32px)] max-w-[1540px] bg-[color:var(--vt-bg)] py-8 sm:w-[calc(100%-48px)] lg:min-h-[78vh] lg:w-[calc(100%-96px)] lg:grid-cols-[0.96fr_1.04fr] lg:py-11 xl:py-12 2xl:max-w-[1560px]">
           <NuxtLink :to="resolveTo(section)" class="group relative min-h-[58vh] overflow-hidden bg-[color:var(--vt-surface-soft)] lg:min-h-[74vh]">
             <video
-              v-if="section.video"
-              :src="section.video"
+              v-if="sectionVideo(section)"
+              :src="sectionVideo(section) || undefined"
               class="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.02]"
               autoplay
               muted
@@ -77,8 +69,8 @@ const sectionTextClass = (section: HomeSection) => {
             <picture v-else>
               <source v-if="section.mobile_image" :srcset="section.mobile_image" media="(max-width: 768px)">
               <img
-                v-if="section.image || section.mobile_image"
-                :src="section.image || section.mobile_image || ''"
+                v-if="sectionImage(section)"
+                :src="sectionImage(section) || ''"
                 :alt="section.title || 'Vertoni editorial'"
                 class="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.02]"
               >
@@ -112,10 +104,10 @@ const sectionTextClass = (section: HomeSection) => {
 
       <template v-else>
         <section class="relative min-h-screen overflow-hidden bg-black text-white">
-          <video v-if="section.video" :src="section.video" class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline />
+          <video v-if="sectionVideo(section)" :src="sectionVideo(section) || undefined" class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline />
           <picture v-else>
             <source v-if="section.mobile_image" :srcset="section.mobile_image" media="(max-width: 768px)">
-            <img v-if="section.image || section.mobile_image" :src="section.image || section.mobile_image || ''" :alt="section.title || 'Vertoni editorial'" class="absolute inset-0 h-full w-full object-cover">
+            <img v-if="sectionImage(section)" :src="sectionImage(section) || ''" :alt="section.title || 'Vertoni editorial'" class="absolute inset-0 h-full w-full object-cover">
           </picture>
           <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.22)_40%,rgba(0,0,0,0.58)_100%)]" />
 
