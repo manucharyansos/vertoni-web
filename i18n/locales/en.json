@@ -27,14 +27,15 @@
   },
   "newsletter": {
     "eyebrow": "News",
-    "title": "Subscribe to the newsletter",
-    "text": "Subscribe for new collections, limited releases, and custom-order updates.",
+    "title": "Subscribe to updates",
+    "text": "Get updates about new collections, limited releases, and custom-order opportunities.",
     "email": "Email",
     "placeholder": "Enter your email",
     "button": "Subscribe",
     "required": "Enter your email.",
     "success": "Thank you, you are subscribed.",
-    "error": "Subscription failed. Try again or write to info{'@'}verthoni.com."
+    "error": "Subscription failed. Try again or write to info{'@'}verthoni.com.",
+    "successTitle": "Subscription saved"
   },
   "footer": {
     "description": "Leather bags, wallets, accessories, and custom orders made with selected materials and clean hand finishing.",
@@ -188,7 +189,8 @@
     "color": "Color",
     "close": "Close",
     "backToShop": "Back to shop",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "menu": "Menu"
   },
   "header": {
     "search": "Search",
@@ -220,7 +222,8 @@
     "outOfStock": "Out of stock",
     "selectVariant": "Select option",
     "addToCart": "Add to cart",
-    "addedToCart": "Added"
+    "addedToCart": "Added",
+    "highlights": "Highlights"
   },
   "homePage": {
     "productsTitle": "Products",
@@ -232,8 +235,8 @@
     "customOrdersText": "A dedicated bespoke block to make the premium experience feel more complete.",
     "featuredCategoriesEyebrow": "Featured departments",
     "featuredCategoriesTitle": "Signature collections",
-    "highlightsEyebrow": "Highlights",
-    "highlightsTitle": "Selected pieces"
+    "highlightsEyebrow": "Featured products",
+    "highlightsTitle": "Featured products"
   },
   "cta": {
     "eyebrow": "Custom order",
@@ -332,7 +335,8 @@
     "descriptionLabel": "Description",
     "stepOne": "Describe the model or share the context of your idea.",
     "stepTwo": "Add material, size, color, quantity, and preferred timing.",
-    "stepThree": "We return with price and production feasibility."
+    "stepThree": "We return with price and production feasibility.",
+    "successTitle": "Custom order sent"
   },
   "splitFeature": {
     "eyebrow": "Vertoni atelier",
@@ -370,13 +374,14 @@
     "customTitle": "Custom order",
     "customText": "For a special size, colour, material or model, send a request through the form or write to us by email.",
     "customButton": "Open custom order",
-    "customEmailPrefix": "For custom orders and collaboration, write to:"
+    "customEmailPrefix": "For custom orders and collaboration, write to:",
+    "successTitle": "Message sent"
   },
   "infoPages": {
     "eyebrow": "Information",
     "updated": "Last updated: 2026",
     "back": "Back to homepage",
-    "intro": "This area brings together Vertoni customer service, orders, care guidance, and legal information. The copy is prepared for publication, but legal pages should still be reviewed by a specialist before launch.",
+    "intro": "",
     "sectionsTitle": "Section content",
     "pages": {
       "faq": {
@@ -556,15 +561,114 @@
     "title": "Shopping bag",
     "items": "item(s)",
     "quantity": "Quantity",
-    "viewCart": "View Cart",
+    "viewCart": "View cart",
     "showMore": "Show more (+{count})",
     "selection": "Your selection",
     "edit": "Edit",
     "moveToWishlist": "Move to wishlist",
-    "promoCode": "Promo Code",
-    "salesTax": "Sales Tax",
+    "salesTax": "Tax",
     "securePayments": "Secure payments",
-    "shipments": "Shipments",
-    "shipmentsText": "Shipping options and delivery timing are confirmed at checkout according to destination and stock availability."
+    "shipments": "Shipping",
+    "shipmentsText": "Shipping options and timing are confirmed at checkout according to destination and stock availability."
+  },
+  "aboutPage": {
+    "eyebrow": "About",
+    "title": "The Vertoni character",
+    "lead": "Vertoni is built around selected leather, clean form, and confident presentation. It is not just a shop; it is a restrained and strong language for premium leather goods.",
+    "visualTitle": "Selected material, clean lines, and strong presence",
+    "principles": {
+      "material": {
+        "title": "Material comes first",
+        "text": "Leather texture, color, and feel define the whole product. We focus on natural, expressive, high-quality materials."
+      },
+      "craft": {
+        "title": "Clean finishing",
+        "text": "Every detail must serve the full image: stitching, shape, edge, hardware, and presentation. Nothing excessive."
+      },
+      "order": {
+        "title": "Individual approach",
+        "text": "Alongside ready pieces, custom orders matter: the client receives a solution matched to size, style, and purpose."
+      }
+    },
+    "process": {
+      "eyebrow": "Process",
+      "title": "How we approach every model",
+      "text": "A product must look good in photos, feel right in hand, and keep its premium appearance over time.",
+      "step1": "The material is selected by texture, color, strength, and model character.",
+      "step2": "The form stays clean and balanced so the product keeps its premium look.",
+      "step3": "Details are checked separately: stitching, edge, closures, and metal elements.",
+      "step4": "The final presentation is built so the client immediately understands the product value."
+    },
+    "cta": {
+      "eyebrow": "Contact",
+      "title": "Ready collection or custom order",
+      "text": "If you want to choose a ready piece or discuss a custom order, contact us. We will help with model, material, and sizing decisions."
+    }
+  },
+  "checkoutPage": {
+    "title": "Checkout",
+    "lead": "Fill in your details, choose a payment method, and submit the order for confirmation.",
+    "contactDelivery": "Contact and delivery details",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "country": "Country",
+    "city": "City",
+    "address": "Address",
+    "notes": "Notes",
+    "firstNamePlaceholder": "First name",
+    "lastNamePlaceholder": "Last name",
+    "emailPlaceholder": "you{'@'}example.com",
+    "phonePlaceholder": "+374 ...",
+    "countryPlaceholder": "Armenia",
+    "cityPlaceholder": "Yerevan",
+    "addressPlaceholder": "Street, building, apartment",
+    "notesPlaceholder": "Delivery notes, preferred time, or other details",
+    "paymentMethod": "Payment method",
+    "onlinePayment": "Online payment",
+    "onlinePaymentText": "Cards and digital payment methods.",
+    "manualConfirmation": "Manual order confirmation",
+    "manualConfirmationText": "We contact you, confirm delivery and payment details, then approve the order.",
+    "shipping": "Shipping",
+    "placeOrder": "Place order",
+    "backToCart": "Back to cart",
+    "secureText": "The payment flow is protected, and order details are handled securely.",
+    "orderReviewTitle": "Order review",
+    "orderReviewText": "Every order is reviewed first so the item, size, color, and delivery are confirmed correctly.",
+    "success": "Your order has been placed. We will contact you to confirm it.",
+    "error": "Could not place the order. Check the details and try again.",
+    "required": "Fill in first name, last name and phone number.",
+    "submitting": "Placing order...",
+    "manualPaymentNotice": "Online payment is not fully connected yet. The order will be placed with confirmation."
+  },
+  "wishlist": {
+    "eyebrow": "Your selection",
+    "title": "Wishlist",
+    "empty": "Your wishlist is empty.",
+    "clear": "Clear all",
+    "toggle": "Add or remove from wishlist"
+  },
+  "notifications": {
+    "requiredFieldsTitle": "Fill in the required fields",
+    "genericErrorTitle": "Action failed",
+    "cartSyncWarning": "Could not refresh the cart. Check product stock before ordering.",
+    "addedToCartTitle": "Added to cart",
+    "addedToCartText": "The item is ready for checkout.",
+    "outOfStockTitle": "Product is not available",
+    "wishlistAdded": "Added to wishlist",
+    "wishlistRemoved": "Removed from wishlist",
+    "wishlistCleared": "Wishlist cleared",
+    "confirmClearWishlist": "Clear the whole wishlist?",
+    "cartRemoved": "Removed from cart"
+  },
+  "filters": {
+    "eyebrow": "Filter and sorting",
+    "title": "Refine selection",
+    "sortBy": "Sort by",
+    "featuredFirst": "Featured first",
+    "priceAsc": "Increasing price",
+    "priceDesc": "Decreasing price",
+    "nameAsc": "Name A–Z"
   }
 }

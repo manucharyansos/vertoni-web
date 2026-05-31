@@ -1,30 +1,39 @@
 <script setup lang="ts">
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import { Navigation } from 'swiper/modules'
-import ProductCard from '~/components/product/ProductCard.vue'
+import { Swiper, SwiperSlide } from "swiper/vue";
+import { Navigation } from "swiper/modules";
+import ProductCard from "~/components/product/ProductCard.vue";
 
-import 'swiper/css'
-import 'swiper/css/navigation'
+import "swiper/css";
+import "swiper/css/navigation";
 
 defineProps<{
-  title?: string
-  products: Array<any>
-}>()
+  title?: string;
+  products: Array<any>;
+}>();
 
-const { t } = useI18n()
-const modules = [Navigation]
+const { t } = useI18n();
+const modules = [Navigation];
 </script>
 
 <template>
-  <section class="border-t pt-10 md:pt-14" :style="{ borderColor: 'var(--vt-line)' }">
+  <section
+    class="border-t pt-10 md:pt-14"
+    :style="{ borderColor: 'var(--vt-line)' }"
+  >
     <div class="mb-6 flex items-end justify-between gap-4 md:mb-8">
       <div>
-        <p class="text-[11px] uppercase tracking-[0.24em]" :style="{ color: 'var(--vt-muted)' }">
-          {{ t('common.relatedSelection') }}
+        <p
+          class="text-[11px] uppercase tracking-[0.24em]"
+          :style="{ color: 'var(--vt-muted)' }"
+        >
+          {{ t("common.relatedSelection") }}
         </p>
 
-        <h2 class="mt-2 luxury-serif text-[28px] leading-none md:text-[38px]" :style="{ color: 'var(--vt-ivory)' }">
-          {{ title || t('common.relatedProducts') }}
+        <h2
+          class="mt-2 luxury-serif text-[28px] leading-none md:text-[38px]"
+          :style="{ color: 'var(--vt-ivory)' }"
+        >
+          {{ title || t("common.relatedProducts") }}
         </h2>
       </div>
     </div>
@@ -39,14 +48,11 @@ const modules = [Navigation]
           540: { slidesPerView: 1.45 },
           768: { slidesPerView: 2.1 },
           1024: { slidesPerView: 3 },
-          1280: { slidesPerView: 4 }
+          1280: { slidesPerView: 4 },
         }"
         class="related-products-swiper"
       >
-        <SwiperSlide
-          v-for="product in products"
-          :key="product.id"
-        >
+        <SwiperSlide v-for="product in products" :key="product.id">
           <ProductCard :product="product" />
         </SwiperSlide>
       </Swiper>
@@ -64,7 +70,11 @@ const modules = [Navigation]
   width: 42px;
   height: 42px;
   border-radius: 9999px;
-  background: color-mix(in srgb, var(--vt-surface-elevated) 92%, transparent 8%);
+  background: color-mix(
+    in srgb,
+    var(--vt-surface-elevated) 92%,
+    transparent 8%
+  );
   border: 1px solid var(--vt-line);
   color: var(--vt-ivory);
   box-shadow: none;

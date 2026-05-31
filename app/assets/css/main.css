@@ -16,15 +16,14 @@
   --vt-muted: #7a6d62;
   --vt-shadow-soft: 0 16px 34px rgba(20, 15, 10, 0.06);
   --vt-shadow-luxury: 0 34px 110px rgba(20, 15, 10, 0.1);
-  --vt-transition: 240ms cubic-bezier(.2, .8, .2, 1);
+  --vt-transition: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --vt-radius: 10px;
   --vt-container: 1440px;
   --vt-section-gap: 4rem;
-  --vt-header-height: 122px;
+  --vt-header-height: 96px;
 }
 
-
-:root[data-style-preset='luxury-dark'] {
+:root[data-style-preset="luxury-dark"] {
   --vt-bg: #0d0b09;
   --vt-surface: #14110f;
   --vt-surface-soft: #1a1613;
@@ -42,7 +41,7 @@
   --vt-shadow-luxury: 0 34px 110px rgba(0, 0, 0, 0.34);
 }
 
-:root[data-style-preset='ivory-light'] {
+:root[data-style-preset="ivory-light"] {
   --vt-bg: #f3ede3;
   --vt-surface: #fffaf4;
   --vt-surface-soft: #efe6d8;
@@ -60,7 +59,7 @@
   --vt-shadow-luxury: 0 24px 70px rgba(34, 26, 20, 0.16);
 }
 
-:root[data-style-preset='editorial-mono'] {
+:root[data-style-preset="editorial-mono"] {
   --vt-bg: #0b0b0b;
   --vt-surface: #151515;
   --vt-surface-soft: #1a1a1a;
@@ -76,7 +75,7 @@
   --vt-muted: #a0a0a0;
 }
 
-:root[data-style-preset='high-contrast'] {
+:root[data-style-preset="high-contrast"] {
   --vt-bg: #050505;
   --vt-surface: #0d0d0d;
   --vt-surface-soft: #131313;
@@ -92,7 +91,7 @@
   --vt-muted: #d0d0d0;
 }
 
-:root[data-density='compact'] {
+:root[data-density="compact"] {
   --vt-radius: 20px;
   --vt-container: 1360px;
   --vt-section-gap: 3rem;
@@ -108,7 +107,9 @@ body {
   font-family: "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--vt-transition), color var(--vt-transition);
+  transition:
+    background-color var(--vt-transition),
+    color var(--vt-transition);
 }
 
 * {
@@ -127,9 +128,9 @@ select {
   transition: all var(--vt-transition);
 }
 
-:root[data-motion='reduced'] *,
-:root[data-motion='reduced'] *::before,
-:root[data-motion='reduced'] *::after {
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
@@ -162,15 +163,16 @@ select {
 }
 
 .luxury-serif {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-family:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   letter-spacing: 0.045em;
 }
 
 .luxury-panel {
   background: linear-gradient(
-          180deg,
-          color-mix(in srgb, var(--vt-surface) 96%, transparent 4%) 0%,
-          color-mix(in srgb, var(--vt-soft) 98%, transparent 2%) 100%
+    180deg,
+    color-mix(in srgb, var(--vt-surface) 96%, transparent 4%) 0%,
+    color-mix(in srgb, var(--vt-soft) 98%, transparent 2%) 100%
   );
   border: 1px solid var(--vt-line);
   box-shadow: var(--vt-shadow-soft);
@@ -178,9 +180,9 @@ select {
 
 .style-panel {
   background: linear-gradient(
-          180deg,
-          color-mix(in srgb, var(--vt-surface) 98%, transparent 2%) 0%,
-          color-mix(in srgb, var(--vt-soft) 100%, transparent 0%) 100%
+    180deg,
+    color-mix(in srgb, var(--vt-surface) 98%, transparent 2%) 0%,
+    color-mix(in srgb, var(--vt-soft) 100%, transparent 0%) 100%
   );
   box-shadow: var(--vt-shadow-luxury);
 }
@@ -206,14 +208,14 @@ select {
 }
 
 .editorial-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2.25rem, 5vw, 5.4rem);
   line-height: 0.95;
   letter-spacing: 0.03em;
 }
 
 .page-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2rem, 4vw, 4rem);
   line-height: 1.02;
   letter-spacing: 0.025em;
@@ -305,24 +307,24 @@ select {
 }
 
 .header-nav-item {
-    position: relative;
-    padding-bottom: 4px;
+  position: relative;
+  padding-bottom: 4px;
 }
 
 .header-nav-item:after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: #000;
-    transform: scaleX(0);
-    transition: transform 0.3s ease;
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #000;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
 }
 
 .header-nav-item.active:after {
-    transform: scaleX(1);
+  transform: scaleX(1);
 }
 
 .full-bleed-section {
@@ -341,4 +343,10 @@ select {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --vt-header-height: 54px;
+  }
 }

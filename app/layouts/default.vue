@@ -1,9 +1,9 @@
 <script setup lang="ts">
-const { initTheme } = useTheme()
+const { initTheme } = useTheme();
 
 onMounted(() => {
-  initTheme()
-})
+  initTheme();
+});
 </script>
 
 <template>

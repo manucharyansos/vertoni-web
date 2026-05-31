@@ -1,13 +1,13 @@
 <script setup lang="ts">
 interface Props {
-  padded?: boolean
-  hoverable?: boolean
+  padded?: boolean;
+  hoverable?: boolean;
 }
 
 withDefaults(defineProps<Props>(), {
   padded: true,
   hoverable: false,
-})
+});
 </script>
 
 <template>

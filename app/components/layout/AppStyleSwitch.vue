@@ -1,28 +1,34 @@
 <script setup lang="ts">
-import { Palette, SlidersHorizontal, SunMoon, Sparkles, X } from 'lucide-vue-next'
-import { useUiStore } from '~/stores/ui'
-import type { DensityMode, MotionMode, StylePreset } from '~/types/ui'
+import {
+  Palette,
+  SlidersHorizontal,
+  SunMoon,
+  Sparkles,
+  X,
+} from "lucide-vue-next";
+import { useUiStore } from "~/stores/ui";
+import type { DensityMode, MotionMode, StylePreset } from "~/types/ui";
 
-const ui = useUiStore()
-const { t } = useI18n()
-const { applyStylePreset, applyDensity, applyMotion } = useTheme()
+const ui = useUiStore();
+const { t } = useI18n();
+const { applyStylePreset, applyDensity, applyMotion } = useTheme();
 
 const presets: Array<{ value: StylePreset }> = [
-  { value: 'luxury-dark' },
-  { value: 'ivory-light' },
-  { value: 'editorial-mono' },
-  { value: 'high-contrast' },
-]
+  { value: "luxury-dark" },
+  { value: "ivory-light" },
+  { value: "editorial-mono" },
+  { value: "high-contrast" },
+];
 
 const densities: Array<{ value: DensityMode }> = [
-  { value: 'comfortable' },
-  { value: 'compact' },
-]
+  { value: "comfortable" },
+  { value: "compact" },
+];
 
 const motions: Array<{ value: MotionMode }> = [
-  { value: 'full' },
-  { value: 'reduced' },
-]
+  { value: "full" },
+  { value: "reduced" },
+];
 </script>
 
 <template>
@@ -40,10 +46,23 @@ const motions: Array<{ value: MotionMode }> = [
         class="mb-3 w-[min(92vw,360px)] overflow-hidden rounded-[28px] border style-panel"
         :style="{ borderColor: 'var(--vt-line)' }"
       >
-        <div class="flex items-center justify-between border-b px-5 py-4" :style="{ borderColor: 'var(--vt-line)' }">
+        <div
+          class="flex items-center justify-between border-b px-5 py-4"
+          :style="{ borderColor: 'var(--vt-line)' }"
+        >
           <div>
-            <div class="text-xs uppercase tracking-[0.22em]" :style="{ color: 'var(--vt-gold)' }">{{ t('stylePanel.preferences') }}</div>
-            <div class="mt-1 text-lg font-semibold" :style="{ color: 'var(--vt-ivory)' }">{{ t('stylePanel.visualControlPanel') }}</div>
+            <div
+              class="text-xs uppercase tracking-[0.22em]"
+              :style="{ color: 'var(--vt-gold)' }"
+            >
+              {{ t("stylePanel.preferences") }}
+            </div>
+            <div
+              class="mt-1 text-lg font-semibold"
+              :style="{ color: 'var(--vt-ivory)' }"
+            >
+              {{ t("stylePanel.visualControlPanel") }}
+            </div>
           </div>
           <button
             type="button"
@@ -57,9 +76,12 @@ const motions: Array<{ value: MotionMode }> = [
 
         <div class="space-y-6 px-5 py-5">
           <div>
-            <div class="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em]" :style="{ color: 'var(--vt-muted)' }">
+            <div
+              class="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em]"
+              :style="{ color: 'var(--vt-muted)' }"
+            >
               <Palette class="h-4 w-4" />
-              {{ t('stylePanel.stylePresets') }}
+              {{ t("stylePanel.stylePresets") }}
             </div>
             <div class="grid gap-3">
               <button
@@ -68,21 +90,40 @@ const motions: Array<{ value: MotionMode }> = [
                 type="button"
                 class="rounded-[20px] border px-4 py-3 text-left"
                 :style="{
-                  borderColor: ui.stylePreset === preset.value ? 'var(--vt-gold)' : 'var(--vt-line)',
-                  backgroundColor: ui.stylePreset === preset.value ? 'color-mix(in srgb, var(--vt-gold) 10%, transparent 90%)' : 'transparent',
+                  borderColor:
+                    ui.stylePreset === preset.value
+                      ? 'var(--vt-gold)'
+                      : 'var(--vt-line)',
+                  backgroundColor:
+                    ui.stylePreset === preset.value
+                      ? 'color-mix(in srgb, var(--vt-gold) 10%, transparent 90%)'
+                      : 'transparent',
                 }"
                 @click="applyStylePreset(preset.value)"
               >
-                <div class="text-sm font-medium" :style="{ color: 'var(--vt-ivory)' }">{{ t(`stylePanel.presets.${preset.value}.label`) }}</div>
-                <div class="mt-1 text-xs leading-5" :style="{ color: 'var(--vt-muted)' }">{{ t(`stylePanel.presets.${preset.value}.note`) }}</div>
+                <div
+                  class="text-sm font-medium"
+                  :style="{ color: 'var(--vt-ivory)' }"
+                >
+                  {{ t(`stylePanel.presets.${preset.value}.label`) }}
+                </div>
+                <div
+                  class="mt-1 text-xs leading-5"
+                  :style="{ color: 'var(--vt-muted)' }"
+                >
+                  {{ t(`stylePanel.presets.${preset.value}.note`) }}
+                </div>
               </button>
             </div>
           </div>
 
           <div>
-            <div class="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em]" :style="{ color: 'var(--vt-muted)' }">
+            <div
+              class="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em]"
+              :style="{ color: 'var(--vt-muted)' }"
+            >
               <SlidersHorizontal class="h-4 w-4" />
-              {{ t('stylePanel.density') }}
+              {{ t("stylePanel.density") }}
             </div>
             <div class="flex gap-2">
               <button
@@ -91,8 +132,14 @@ const motions: Array<{ value: MotionMode }> = [
                 type="button"
                 class="flex-1 rounded-full border px-4 py-2 text-sm"
                 :style="{
-                  borderColor: ui.density === density.value ? 'var(--vt-gold)' : 'var(--vt-line)',
-                  color: ui.density === density.value ? 'var(--vt-gold)' : 'var(--vt-ivory)',
+                  borderColor:
+                    ui.density === density.value
+                      ? 'var(--vt-gold)'
+                      : 'var(--vt-line)',
+                  color:
+                    ui.density === density.value
+                      ? 'var(--vt-gold)'
+                      : 'var(--vt-ivory)',
                 }"
                 @click="applyDensity(density.value)"
               >
@@ -102,9 +149,12 @@ const motions: Array<{ value: MotionMode }> = [
           </div>
 
           <div>
-            <div class="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em]" :style="{ color: 'var(--vt-muted)' }">
+            <div
+              class="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em]"
+              :style="{ color: 'var(--vt-muted)' }"
+            >
               <Sparkles class="h-4 w-4" />
-              {{ t('stylePanel.motion') }}
+              {{ t("stylePanel.motion") }}
             </div>
             <div class="flex gap-2">
               <button
@@ -113,8 +163,14 @@ const motions: Array<{ value: MotionMode }> = [
                 type="button"
                 class="flex-1 rounded-full border px-4 py-2 text-sm"
                 :style="{
-                  borderColor: ui.motion === motion.value ? 'var(--vt-gold)' : 'var(--vt-line)',
-                  color: ui.motion === motion.value ? 'var(--vt-gold)' : 'var(--vt-ivory)',
+                  borderColor:
+                    ui.motion === motion.value
+                      ? 'var(--vt-gold)'
+                      : 'var(--vt-line)',
+                  color:
+                    ui.motion === motion.value
+                      ? 'var(--vt-gold)'
+                      : 'var(--vt-ivory)',
                 }"
                 @click="applyMotion(motion.value)"
               >

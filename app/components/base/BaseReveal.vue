@@ -1,12 +1,12 @@
 <script setup lang="ts">
 interface Props {
-  delay?: number
-  y?: number
-  scaleFrom?: number
-  rotateFrom?: number
-  once?: boolean
-  threshold?: number
-  initialVisible?: boolean
+  delay?: number;
+  y?: number;
+  scaleFrom?: number;
+  rotateFrom?: number;
+  once?: boolean;
+  threshold?: number;
+  initialVisible?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -17,46 +17,46 @@ const props = withDefaults(defineProps<Props>(), {
   once: true,
   threshold: 0.18,
   initialVisible: false,
-})
+});
 
-const root = ref<HTMLElement | null>(null)
-const visible = ref(props.initialVisible)
+const root = ref<HTMLElement | null>(null);
+const visible = ref(props.initialVisible);
 
-let observer: IntersectionObserver | null = null
+let observer: IntersectionObserver | null = null;
 
 onMounted(() => {
-  if (!import.meta.client || !root.value) return
+  if (!import.meta.client || !root.value) return;
 
-  if (props.initialVisible) return
+  if (props.initialVisible) return;
 
   observer = new IntersectionObserver(
     (entries) => {
-      const entry = entries[0]
-      if (!entry) return
+      const entry = entries[0];
+      if (!entry) return;
 
       if (entry.isIntersecting) {
-        visible.value = true
+        visible.value = true;
 
         if (props.once && observer) {
-          observer.disconnect()
-          observer = null
+          observer.disconnect();
+          observer = null;
         }
       } else if (!props.once) {
-        visible.value = false
+        visible.value = false;
       }
     },
     {
       threshold: props.threshold,
-      rootMargin: '0px 0px -10% 0px',
+      rootMargin: "0px 0px -10% 0px",
     },
-  )
+  );
 
-  observer.observe(root.value)
-})
+  observer.observe(root.value);
+});
 
 onBeforeUnmount(() => {
-  if (observer) observer.disconnect()
-})
+  if (observer) observer.disconnect();
+});
 </script>
 
 <template>

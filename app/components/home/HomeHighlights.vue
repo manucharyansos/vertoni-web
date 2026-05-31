@@ -1,33 +1,44 @@
 <script setup lang="ts">
-import type { Product } from '~/types'
-import ProductCard from '~/components/product/ProductCard.vue'
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import type { Product } from "~/types";
+import ProductCard from "~/components/product/ProductCard.vue";
+import { ChevronLeft, ChevronRight } from "lucide-vue-next";
 
 const props = defineProps<{
-  products: Product[]
-  pending?: boolean
-}>()
+  products: Product[];
+  pending?: boolean;
+}>();
 
-const { t } = useI18n()
-const slider = ref<HTMLElement | null>(null)
-const showSliderControls = computed(() => props.products.length > 4)
+const { t } = useI18n();
+const slider = ref<HTMLElement | null>(null);
+const showSliderControls = computed(() => props.products.length > 4);
 
-const scrollProducts = (direction: 'left' | 'right') => {
-  const element = slider.value
-  if (!element) return
-  element.scrollBy({ left: direction === 'right' ? element.clientWidth : -element.clientWidth, behavior: 'smooth' })
-}
+const scrollProducts = (direction: "left" | "right") => {
+  const element = slider.value;
+  if (!element) return;
+  element.scrollBy({
+    left: direction === "right" ? element.clientWidth : -element.clientWidth,
+    behavior: "smooth",
+  });
+};
 </script>
 
 <template>
-  <section class="border-t border-[color:var(--vt-line)] bg-[color:var(--vt-bg)] text-[color:var(--vt-ivory)]">
+  <section
+    v-if="pending || products.length"
+    class="border-t border-[color:var(--vt-line)] bg-[color:var(--vt-bg)] text-[color:var(--vt-ivory)]"
+  >
     <div class="py-8 sm:py-10">
-      <h2 class="text-center text-[29px] font-light leading-none tracking-[0.1em] text-[color:var(--vt-ivory)] sm:text-[34px]">
-        {{ t('homePage.highlightsEyebrow') }}
+      <h2
+        class="text-center text-[29px] font-light leading-none tracking-[0.1em] text-[color:var(--vt-ivory)] sm:text-[34px]"
+      >
+        {{ t("homePage.highlightsEyebrow") }}
       </h2>
 
-      <div v-if="pending" class="mx-auto mt-9 max-w-[520px] border border-[color:var(--vt-line)] p-10 text-center text-xs uppercase tracking-[0.22em] text-[color:var(--vt-muted)]">
-        {{ t('common.loading') }}
+      <div
+        v-if="pending"
+        class="mx-auto mt-9 max-w-[520px] border border-[color:var(--vt-line)] p-10 text-center text-xs uppercase tracking-[0.22em] text-[color:var(--vt-muted)]"
+      >
+        {{ t("common.loading") }}
       </div>
 
       <div v-else-if="products.length" class="relative mt-8 overflow-hidden">
@@ -63,10 +74,6 @@ const scrollProducts = (direction: 'left' | 'right') => {
         >
           <ChevronRight class="h-5 w-5" />
         </button>
-      </div>
-
-      <div v-else class="mx-auto mt-9 max-w-[520px] border border-dashed border-[color:var(--vt-line)] p-10 text-center text-xs uppercase tracking-[0.22em] text-[color:var(--vt-muted)]">
-        {{ t('common.noProducts') }}
       </div>
     </div>
   </section>

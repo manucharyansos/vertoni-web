@@ -1,27 +1,30 @@
-import { useCartStore } from '~/stores/cart'
+import { useCartStore } from "~/stores/cart";
+import { useNotificationsStore } from "~/stores/notifications";
 
 type CartValidationResponse = {
-  items?: any[]
-}
+  items?: any[];
+};
 
 export const useCartSync = () => {
-  const api = useApi()
-  const cart = useCartStore()
-  const locale = useLocaleState()
-  const syncing = useState('cart-syncing', () => false)
+  const api = useApi();
+  const cart = useCartStore();
+  const locale = useLocaleState();
+  const { t } = useI18n();
+  const notifications = useNotificationsStore();
+  const syncing = useState("cart-syncing", () => false);
 
   const syncCart = async () => {
-    if (!import.meta.client || syncing.value) return
+    if (!import.meta.client || syncing.value) return;
 
-    cart.init()
+    cart.init();
 
-    if (cart.isEmpty) return
+    if (cart.isEmpty) return;
 
-    syncing.value = true
+    syncing.value = true;
 
     try {
-      const response = await api<CartValidationResponse>('/cart/validate', {
-        method: 'POST',
+      const response = await api<CartValidationResponse>("/cart/validate", {
+        method: "POST",
         body: {
           locale: locale.value,
           items: cart.items.map((item) => ({
@@ -30,17 +33,17 @@ export const useCartSync = () => {
             quantity: item.quantity,
           })),
         },
-      })
+      });
 
-      cart.replaceItems(response.items || [])
-    } catch (error) {
-      console.warn('Cart sync failed', error)
+      cart.replaceItems(response.items || []);
+    } catch {
+      notifications.warning(t("notifications.genericErrorTitle"), t("notifications.cartSyncWarning"));
     } finally {
-      syncing.value = false
+      syncing.value = false;
     }
-  }
+  };
 
   return {
     syncCart,
-  }
-}
+  };
+};

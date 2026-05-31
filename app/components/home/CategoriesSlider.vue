@@ -1,34 +1,47 @@
 <script setup lang="ts">
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import { Navigation } from 'swiper/modules'
+import { Swiper, SwiperSlide } from "swiper/vue";
+import { Navigation } from "swiper/modules";
 
-import 'swiper/css'
-import 'swiper/css/navigation'
+import "swiper/css";
+import "swiper/css/navigation";
 
 defineProps<{
   categories: Array<{
-    id: number
-    name: string
-    slug: string
-    image?: string | null
-  }>
-  activeCategoryId: number | null
-}>()
+    id: number;
+    name: string;
+    slug: string;
+    image?: string | null;
+  }>;
+  activeCategoryId: number | null;
+}>();
 
-const { t } = useI18n()
+const { t } = useI18n();
 const emit = defineEmits<{
-  select: [id: number | null]
-}>()
+  select: [id: number | null];
+}>();
 
-const modules = [Navigation]
+const modules = [Navigation];
 </script>
 
 <template>
   <section class="space-y-6">
-    <div class="flex items-center justify-between gap-4 border-b pb-4" :style="{ borderColor: 'var(--vt-line)' }">
+    <div
+      class="flex items-center justify-between gap-4 border-b pb-4"
+      :style="{ borderColor: 'var(--vt-line)' }"
+    >
       <div>
-        <div class="text-[10px] uppercase tracking-[0.34em]" :style="{ color: 'var(--vt-muted)' }">{{ t('common.collections') }}</div>
-        <h2 class="mt-3 luxury-serif text-3xl md:text-4xl" :style="{ color: 'var(--vt-ivory)' }">{{ t('nav.categories') }}</h2>
+        <div
+          class="text-[10px] uppercase tracking-[0.34em]"
+          :style="{ color: 'var(--vt-muted)' }"
+        >
+          {{ t("common.collections") }}
+        </div>
+        <h2
+          class="mt-3 luxury-serif text-3xl md:text-4xl"
+          :style="{ color: 'var(--vt-ivory)' }"
+        >
+          {{ t("nav.categories") }}
+        </h2>
       </div>
     </div>
 
@@ -43,7 +56,7 @@ const modules = [Navigation]
           640: { slidesPerView: 1.8 },
           768: { slidesPerView: 2.4 },
           1024: { slidesPerView: 3.15 },
-          1280: { slidesPerView: 4 }
+          1280: { slidesPerView: 4 },
         }"
         class="category-swiper"
       >
@@ -52,15 +65,26 @@ const modules = [Navigation]
             class="group relative h-full min-h-[360px] w-full cursor-pointer overflow-hidden border text-left transition duration-300 hover:-translate-y-1"
             :style="{
               backgroundColor: 'var(--vt-surface)',
-              borderColor: activeCategoryId === null ? 'var(--vt-gold)' : 'var(--vt-line)'
+              borderColor:
+                activeCategoryId === null ? 'var(--vt-gold)' : 'var(--vt-line)',
             }"
             @click="emit('select', null)"
           >
-            <div class="absolute inset-0 bg-[linear-gradient(135deg,#ccb08b_0%,#8f7247_100%)]" />
-            <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.02)_0%,rgba(0,0,0,0.25)_100%)]" />
-            <div class="relative flex h-full flex-col justify-end p-6 text-white">
-              <div class="mb-3 text-[10px] uppercase tracking-[0.32em] text-white/80">{{ t('common.all') }}</div>
-              <p class="luxury-serif text-3xl">{{ t('common.all') }}</p>
+            <div
+              class="absolute inset-0 bg-[linear-gradient(135deg,#ccb08b_0%,#8f7247_100%)]"
+            />
+            <div
+              class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.02)_0%,rgba(0,0,0,0.25)_100%)]"
+            />
+            <div
+              class="relative flex h-full flex-col justify-end p-6 text-white"
+            >
+              <div
+                class="mb-3 text-[10px] uppercase tracking-[0.32em] text-white/80"
+              >
+                {{ t("common.all") }}
+              </div>
+              <p class="luxury-serif text-3xl">{{ t("common.all") }}</p>
             </div>
           </div>
         </SwiperSlide>
@@ -70,11 +94,17 @@ const modules = [Navigation]
             class="group relative h-full min-h-[360px] w-full cursor-pointer overflow-hidden border text-left transition duration-300 hover:-translate-y-1"
             :style="{
               backgroundColor: 'var(--vt-surface)',
-              borderColor: activeCategoryId === category.id ? 'var(--vt-gold)' : 'var(--vt-line)'
+              borderColor:
+                activeCategoryId === category.id
+                  ? 'var(--vt-gold)'
+                  : 'var(--vt-line)',
             }"
             @click="emit('select', category.id)"
           >
-            <div class="absolute inset-0" :style="{ backgroundColor: 'var(--vt-soft)' }">
+            <div
+              class="absolute inset-0"
+              :style="{ backgroundColor: 'var(--vt-soft)' }"
+            >
               <img
                 v-if="category.image"
                 :src="category.image"
@@ -83,10 +113,16 @@ const modules = [Navigation]
               />
             </div>
 
-            <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06)_0%,rgba(0,0,0,0.5)_100%)]" />
+            <div
+              class="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.06)_0%,rgba(0,0,0,0.5)_100%)]"
+            />
 
             <div class="relative flex h-full flex-col justify-end p-6">
-              <div class="mb-3 text-[10px] uppercase tracking-[0.32em] text-white/72">{{ t('common.collections') }}</div>
+              <div
+                class="mb-3 text-[10px] uppercase tracking-[0.32em] text-white/72"
+              >
+                {{ t("common.collections") }}
+              </div>
               <p class="line-clamp-2 luxury-serif text-3xl text-white">
                 {{ category.name }}
               </p>
@@ -107,7 +143,11 @@ const modules = [Navigation]
 :deep(.swiper-button-next) {
   width: 46px;
   height: 46px;
-  background: color-mix(in srgb, var(--vt-surface-elevated) 92%, transparent 8%);
+  background: color-mix(
+    in srgb,
+    var(--vt-surface-elevated) 92%,
+    transparent 8%
+  );
   color: var(--vt-ivory);
   transition: 0.25s ease;
   border: 1px solid var(--vt-line);

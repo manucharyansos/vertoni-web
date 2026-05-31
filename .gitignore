@@ -1,5 +1,6 @@
 # Nuxt dev/build outputs
 .output
+.output.zip
 .data
 .nuxt
 .nitro
@@ -17,8 +18,11 @@ logs
 .DS_Store
 .fleet
 .idea
+.vscode
 
-# Local env files
+# Local env files: never commit real credentials
 .env
 .env.*
 !.env.example
+!.env.local.example
+!.env.production.example

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 64" role="img" aria-label="Rocket Line">
+  <rect width="210" height="64" rx="12" fill="#fff"/>
+  <path d="M34 42c-9-2-14-8-16-17 9 2 15 7 18 16l-2 1Z" fill="#2C6CF6"/>
+  <path d="M42 17c17-7 31-1 38 7-9 13-21 20-39 21-2-10-1-20 1-28Z" fill="#FF7A00"/>
+  <circle cx="62" cy="28" r="6" fill="#fff"/>
+  <path d="M38 42l-8 8 3-12" fill="#FFB000"/>
+  <text x="91" y="29" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#1F2937">ROCKET</text>
+  <text x="91" y="48" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FF7A00">LINE</text>
+</svg>

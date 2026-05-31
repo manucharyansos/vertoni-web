@@ -1,4 +1,0 @@
-This archive includes an explicit Nuxt source-directory fix:
-- nuxt.config.ts => srcDir: 'app/'
-- app/layouts/default.vue corrected to use AppHeader/AppFooter
-- root app.vue compatibility stub added
