@@ -16,7 +16,7 @@ const {
 } = await useAsyncData(
   () => `homepage-${locale.value}`,
   () => api('/homepage', { query: { locale: locale.value } }),
-  { watch: [locale], server: false, lazy: true }
+  { watch: [locale], lazy: true, dedupe: "defer" }
 )
 
 watch(locale, async () => {

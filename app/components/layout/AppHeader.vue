@@ -51,7 +51,7 @@ const { data: categoriesResponse, refresh: refreshCategories } =
   await useAsyncData(
     () => `header-categories-${locale.value}`,
     () => api("/categories", { query: { locale: locale.value } }),
-    { watch: [locale], server: false, lazy: true },
+    { watch: [locale], lazy: true, dedupe: "defer" },
   );
 
 const sortCategory = (a: Category, b: Category) =>
@@ -245,16 +245,7 @@ const activeMenuDescription = computed(() => {
   );
 });
 
-const headerIsActive = computed(
-  () =>
-    !isHomePage.value ||
-    isScrolled.value ||
-    headerHovered.value ||
-    megaMenuOpen.value ||
-    ui.mobileMenuOpen ||
-    cartPreviewOpen.value ||
-    searchOpen.value,
-);
+const headerIsActive = computed(() => true);
 
 const localeMeta: Record<string, { short: string }> = {
   hy: { short: "HY" },
@@ -283,12 +274,10 @@ const activeTextStyle = computed(() => ({
 }));
 
 const headerStyle = computed(() => ({
-  borderColor: headerIsActive.value ? "var(--vt-line)" : "transparent",
-  backgroundColor: headerIsActive.value
-    ? "color-mix(in srgb, var(--vt-surface-elevated) 94%, transparent 6%)"
-    : "transparent",
-  boxShadow: headerIsActive.value ? "var(--vt-shadow-soft)" : "none",
-  backdropFilter: headerIsActive.value ? "blur(14px)" : "none",
+  borderColor: "var(--vt-line)",
+  backgroundColor: "color-mix(in srgb, var(--vt-surface-elevated) 97%, transparent 3%)",
+  boxShadow: "var(--vt-shadow-soft)",
+  backdropFilter: "blur(14px)",
 }));
 
 const localeUnderlineStyle = computed(() => ({

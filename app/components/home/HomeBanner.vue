@@ -20,8 +20,20 @@ const props = defineProps<{
 const primaryBanner = computed(() => props.banners[0] || null);
 const secondaryBanners = computed(() => props.banners.slice(1, 3));
 
+const failedVideoKeys = ref<Set<string>>(new Set());
+
+const bannerVideoKey = (banner: any) =>
+  `${banner?.id || banner?.title || 'banner'}:${banner?.video || banner?.media || ''}`;
+
+const markVideoFailed = (banner: any) => {
+  const next = new Set(failedVideoKeys.value);
+  next.add(bannerVideoKey(banner));
+  failedVideoKeys.value = next;
+};
+
 const isVideoBanner = (banner: any) =>
-  banner?.media_type === "video" || !!banner?.video;
+  (banner?.media_type === "video" || !!banner?.video) &&
+  !failedVideoKeys.value.has(bannerVideoKey(banner));
 const getVideoSource = (banner: any) =>
   banner?.video || (banner?.media_type === "video" ? banner?.media : null);
 const getImageSource = (banner: any) =>
@@ -44,11 +56,13 @@ const getLink = (banner: {
         v-if="isVideoBanner(primaryBanner) && getVideoSource(primaryBanner)"
         :src="getVideoSource(primaryBanner) || undefined"
         class="absolute inset-0 h-full w-full object-cover"
+        :poster="getImageSource(primaryBanner) || undefined"
         autoplay
         muted
         loop
         playsinline
-        preload="auto"
+        preload="metadata"
+        @error="markVideoFailed(primaryBanner)"
       />
 
       <img
@@ -128,11 +142,13 @@ const getLink = (banner: {
           v-if="isVideoBanner(banner) && getVideoSource(banner)"
           :src="getVideoSource(banner) || undefined"
           class="absolute inset-0 h-full w-full object-cover"
+          :poster="getImageSource(banner) || undefined"
           autoplay
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
+          @error="markVideoFailed(banner)"
         />
 
         <img

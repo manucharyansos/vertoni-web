@@ -18,7 +18,7 @@ const viewMode = ref<"2" | "3" | "4">("4");
 const { data: categoriesResponse, pending: categoriesPending } = await useAsyncData(
   () => `category-tree-${locale.value}`,
   () => api("/categories", { query: { locale: locale.value, tree: 1 } }),
-  { watch: [locale], server: false, lazy: true },
+  { watch: [locale], lazy: true, dedupe: "defer" },
 );
 
 const { data: productsResponse, pending } = await useAsyncData(
@@ -34,11 +34,7 @@ const { data: productsResponse, pending } = await useAsyncData(
         size: selectedSize.value || undefined,
       },
     }),
-  {
-    watch: [locale, () => route.params.slug, sort, selectedColor, selectedSize],
-    server: false,
-    lazy: true,
-  },
+  { watch: [locale, () => route.params.slug, sort, selectedColor, selectedSize], lazy: true, dedupe: "defer" },
 );
 
 const categories = computed(() =>

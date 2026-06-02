@@ -8,6 +8,20 @@ const props = defineProps<{
 const { t } = useI18n();
 const localePath = useLocalePath();
 
+const failedVideoKeys = ref<Set<string>>(new Set());
+
+const sectionVideoKey = (section: HomeSection) =>
+  `${section.id || section.key || 'section'}:${section.video || ''}`;
+
+const hasWorkingVideo = (section: HomeSection) =>
+  Boolean(section.video) && !failedVideoKeys.value.has(sectionVideoKey(section));
+
+const markVideoFailed = (section: HomeSection) => {
+  const next = new Set(failedVideoKeys.value);
+  next.add(sectionVideoKey(section));
+  failedVideoKeys.value = next;
+};
+
 const isSplitSectionValue = (
   section: HomeSection & { key?: string | null; type?: string | null },
 ) => {
@@ -85,13 +99,16 @@ const sectionTextClass = (section: HomeSection) => {
             class="group relative min-h-[58vh] overflow-hidden bg-[color:var(--vt-surface-soft)] lg:min-h-[74vh]"
           >
             <video
-              v-if="section.video"
-              :src="section.video"
+              v-if="hasWorkingVideo(section)"
+              :src="section.video || undefined"
+              :poster="section.image || section.mobile_image || undefined"
               class="absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.02]"
               autoplay
               muted
               loop
               playsinline
+              preload="metadata"
+              @error="markVideoFailed(section)"
             />
             <picture v-else>
               <source
@@ -148,13 +165,16 @@ const sectionTextClass = (section: HomeSection) => {
           class="relative min-h-screen overflow-hidden bg-black text-white"
         >
           <video
-            v-if="section.video"
-            :src="section.video"
+            v-if="hasWorkingVideo(section)"
+            :src="section.video || undefined"
+            :poster="section.image || section.mobile_image || undefined"
             class="absolute inset-0 h-full w-full object-cover"
             autoplay
             muted
             loop
             playsinline
+            preload="metadata"
+            @error="markVideoFailed(section)"
           />
           <picture v-else>
             <source

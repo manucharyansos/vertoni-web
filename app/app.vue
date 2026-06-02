@@ -1,27 +1,9 @@
 <script setup lang="ts">
-import AppHeader from "~/components/layout/AppHeader.vue";
-import AppFooter from "~/components/layout/AppFooter.vue";
-import AppStyleSwitch from "~/components/layout/AppStyleSwitch.vue";
-import AppNotifications from "~/components/ui/AppNotifications.vue";
-import PageSkeleton from "~/components/ui/PageSkeleton.vue";
+import { useI18n } from "vue-i18n";
 
-const { initTheme } = useTheme();
 const route = useRoute();
 const config = useRuntimeConfig();
 const { locale } = useI18n();
-const nuxtApp = useNuxtApp();
-const pageChanging = ref(false);
-
-nuxtApp.hook("page:start", () => {
-  pageChanging.value = true;
-});
-
-nuxtApp.hook("page:finish", () => {
-  setTimeout(() => {
-    pageChanging.value = false;
-  }, 120);
-});
-
 const siteUrl = computed(() =>
   String(config.public.siteUrl || "https://verthoni.com").replace(/\/$/, ""),
 );
@@ -62,26 +44,10 @@ useSeoMeta({
   twitterImage: computed(() => `${siteUrl.value}/og-image.jpg`),
 });
 
-onMounted(() => {
-  initTheme();
-});
 </script>
 
 <template>
-  <div
-    class="flex min-h-screen flex-col"
-    :style="{ backgroundColor: 'var(--vt-bg)', color: 'var(--vt-ivory)' }"
-  >
-    <AppHeader />
-
-    <main>
-      <PageSkeleton v-if="pageChanging" type="page" />
-      <NuxtPage v-else />
-    </main>
-
-    <AppFooter />
-
-    <AppStyleSwitch />
-    <AppNotifications />
-  </div>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

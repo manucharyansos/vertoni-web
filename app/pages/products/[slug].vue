@@ -38,13 +38,13 @@ const {
   () => `product-${route.params.slug}-${locale.value}`,
   () =>
     api(`/products/${route.params.slug}`, { query: { locale: locale.value } }),
-  { watch: [locale, () => route.params.slug], server: false, lazy: true },
+  { watch: [locale, () => route.params.slug], lazy: true, dedupe: "defer" },
 );
 
 const { data: productsResponse, refresh: refreshProducts } = await useAsyncData(
   () => `related-products-${locale.value}`,
   () => api("/products", { query: { locale: locale.value } }),
-  { watch: [locale], server: false, lazy: true },
+  { watch: [locale], lazy: true, dedupe: "defer" },
 );
 
 watch(locale, async () => {
@@ -111,11 +111,41 @@ watch(activeVariant, (variant) => {
   added.value = false;
 });
 
-const relatedProducts = computed(() =>
-  normalizeList(productsResponse.value)
-    .filter((item: Product) => item.id !== product.value?.id)
-    .slice(0, 8),
-);
+const uniqueProducts = (items: Product[]) => {
+  const seen = new Set<number>();
+  return items.filter((item) => {
+    if (!item?.id || seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+};
+
+const relatedProducts = computed(() => {
+  const current = product.value;
+  if (!current) return [];
+
+  const fromApi = normalizeList(current.related_products)
+    .filter((item: Product) => item.id !== current.id);
+
+  if (fromApi.length) return uniqueProducts(fromApi).slice(0, 8);
+
+  const allProducts = normalizeList(productsResponse.value)
+    .filter((item: Product) => item.id !== current.id);
+
+  const sameCategory = allProducts.filter(
+    (item: Product) =>
+      item.category_id === current.category_id ||
+      item.category?.id === current.category?.id,
+  );
+
+  const fallback = allProducts.filter(
+    (item: Product) =>
+      item.category_id !== current.category_id &&
+      item.category?.id !== current.category?.id,
+  );
+
+  return uniqueProducts([...sameCategory, ...fallback]).slice(0, 8);
+});
 const priceToShow = computed(
   () =>
     activeVariant.value?.price ||

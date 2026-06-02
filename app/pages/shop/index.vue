@@ -29,7 +29,7 @@ const {
 } = await useAsyncData(
     () => `shop-categories-${locale.value}`,
     () => api("/categories", { query: { locale: locale.value, tree: 1 } }),
-    { watch: [locale], server: false, lazy: true },
+    { watch: [locale], lazy: true, dedupe: "defer" },
   );
 
 const {
@@ -39,7 +39,7 @@ const {
 } = await useAsyncData(
   () => `shop-products-${locale.value}`,
   () => api("/products", { query: { locale: locale.value } }),
-  { watch: [locale], server: false, lazy: true },
+  { watch: [locale], lazy: true, dedupe: "defer" },
 );
 
 watch(locale, async () => {

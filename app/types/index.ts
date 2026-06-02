@@ -97,6 +97,7 @@ export interface Product {
     sort_order: number;
   }>;
   variants?: ProductVariant[];
+  related_products?: Product[];
   category?: {
     id: number;
     name: string;
